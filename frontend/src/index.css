@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Art Deco Design System – RankdIn ────────────────────────────────────── */
+
+@layer base {
+  :root {
+    --gold:       #D4AF37;
+    --gold-light: #F2E8C4;
+    --gold-dim:   #A08828;
+    --obsidian:   #0A0A0A;
+    --charcoal:   #141414;
+    --champagne:  #F2F0E4;
+    --pewter:     #888888;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--obsidian);
+    color: var(--champagne);
+    font-family: 'Josefin Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    /* Art Deco crosshatch diagonal background at low opacity */
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        rgba(212, 175, 55, 0.03) 0px,
+        rgba(212, 175, 55, 0.03) 1px,
+        transparent 1px,
+        transparent 24px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(212, 175, 55, 0.03) 0px,
+        rgba(212, 175, 55, 0.03) 1px,
+        transparent 1px,
+        transparent 24px
+      );
+  }
+
+  * { @apply box-border; }
+
+  h1, h2, h3 {
+    font-family: 'Marcellus', Georgia, serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar       { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+}
+
+/* ── Reusable Art Deco components ─────────────────────────────────────────── */
+
+@layer components {
+
+  /* ── Deco Card ── */
+  .deco-card {
+    background: var(--charcoal);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    position: relative;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .deco-card:hover {
+    border-color: rgba(212, 175, 55, 0.7);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+  }
+  /* Stepped corner decoration – top-left */
+  .deco-card::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px;
+    width: 16px; height: 16px;
+    border-top: 2px solid rgba(212, 175, 55, 0.5);
+    border-left: 2px solid rgba(212, 175, 55, 0.5);
+    pointer-events: none;
+    transition: border-color 0.3s;
+    aria-hidden: true;
+  }
+  /* Stepped corner – bottom-right */
+  .deco-card::after {
+    content: '';
+    position: absolute;
+    bottom: 6px; right: 6px;
+    width: 16px; height: 16px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+    border-right: 2px solid rgba(212, 175, 55, 0.5);
+    pointer-events: none;
+    transition: border-color 0.3s;
+    aria-hidden: true;
+  }
+  .deco-card:hover::before,
+  .deco-card:hover::after {
+    border-color: rgba(212, 175, 55, 0.9);
+  }
+
+  /* ── Keep glass-card for legacy components (recruiter cards) ── */
+  .glass-card {
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 0;
+    position: relative;
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px;
+    width: 12px; height: 12px;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    border-left: 1px solid rgba(212, 175, 55, 0.4);
+    pointer-events: none;
+  }
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    bottom: 5px; right: 5px;
+    width: 12px; height: 12px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+    border-right: 1px solid rgba(212, 175, 55, 0.4);
+    pointer-events: none;
+  }
+
+  /* ── Gold Button (Primary) ────────────────────────────────────────────── */
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 32px;
+    background: var(--gold);
+    color: var(--obsidian);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  }
+  .btn-gold:hover {
+    background: var(--gold-light);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+  }
+
+  /* ── Outline Button (Secondary) ──────────────────────────────────────── */
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 32px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  }
+  .btn-outline:hover {
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  }
+
+  /* ── Deco Input ───────────────────────────────────────────────────────── */
+  .deco-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+    color: var(--champagne);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 4px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .deco-input::placeholder { color: var(--pewter); }
+  .deco-input:focus {
+    border-bottom-color: var(--gold);
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.15);
+  }
+
+  /* ── Deco Textarea ────────────────────────────────────────────────────── */
+  .deco-textarea {
+    width: 100%;
+    background: rgba(212, 175, 55, 0.03);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    color: var(--champagne);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.875rem;
+    padding: 12px 16px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .deco-textarea::placeholder { color: var(--pewter); }
+  .deco-textarea:focus {
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.1);
+  }
+
+  /* ── Deco Section Heading ─────────────────────────────────────────────── */
+  .deco-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .deco-eyebrow::before,
+  .deco-eyebrow::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* ── Deco Gold Divider ────────────────────────────────────────────────── */
+  .deco-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .deco-divider::before,
+  .deco-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+  }
+
+  /* ── Slider (Art Deco gold) ───────────────────────────────────────────── */
+  .slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    outline: none;
+    cursor: pointer;
+  }
+  .slider-thumb::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    background: var(--thumb-color, var(--gold));
+    border: 2px solid var(--obsidian);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--thumb-shadow, rgba(212, 175, 55, 0.5));
+    transition: box-shadow 0.2s;
+  }
+  .slider-thumb::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 16px var(--thumb-shadow, rgba(212, 175, 55, 0.8));
+  }
+  .slider-thumb::-moz-range-thumb {
+    width: 16px; height: 16px;
+    background: var(--thumb-color, var(--gold));
+    border: 2px solid var(--obsidian);
+    cursor: pointer;
+  }
+
+  /* ── Score ring ───────────────────────────────────────────────────────── */
+  .score-ring {
+    background: conic-gradient(var(--gold) calc(var(--score) * 1%), #1f2937 0%);
+  }
+
+  /* ── Roman numeral step ───────────────────────────────────────────────── */
+  .deco-step-num {
+    font-family: 'Marcellus', serif;
+    color: var(--gold);
+    font-size: 2rem;
+    line-height: 1;
+    opacity: 0.8;
+  }
+}
+
+/* ── Candidate card animation ────────────────────────────────────────────── */
+.candidate-item {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+/* ── Sunburst radial glow (hero section) ─────────────────────────────────── */
+.sunburst {
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    rgba(212, 175, 55, 0.12) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Gold text ───────────────────────────────────────────────────────────── */
+.text-gold { color: var(--gold); }
+.text-gold-light { color: var(--gold-light); }
+.text-champagne { color: var(--champagne); }
+.text-pewter { color: var(--pewter); }
+.border-gold { border-color: var(--gold); }
+.bg-charcoal { background-color: var(--charcoal); }
+.bg-obsidian { background-color: var(--obsidian); }
+
+/* ── Sticky navbar backdrop ──────────────────────────────────────────────── */
+.navbar-blur {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* ── Focus rings ─────────────────────────────────────────────────────────── */
+.deco-focus:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}

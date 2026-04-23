@@ -1,0 +1,55 @@
+// This is your Prisma schema file
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Candidate {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  resumeUrl String?  @map("resume_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  features  CandidateFeature?
+
+  @@map("candidates")
+}
+
+model CandidateFeature {
+  id                  Int       @id @default(autoincrement())
+  candidateId         Int       @unique @map("candidate_id")
+  candidate           Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  // Parsed metrics — never store calculated scores here
+  skillsSimilarity    Float     @default(0) @map("skills_similarity")
+  skills              String[]
+  projectsCount       Int       @default(0) @map("projects_count")
+  projectScore        Float     @default(0) @map("project_score")
+  internshipsCount    Int       @default(0) @map("internships_count")
+  cgpa                Float     @default(0)
+  certificationsCount Int       @default(0) @map("certifications_count")
+  achievementsCount   Int       @default(0) @map("achievements_count")  // counted notable achievements
+  experienceMonths    Int       @default(0) @map("experience_months")   // full-time only
+
+  @@map("candidate_features")
+}
+
+model RecruiterPreference {
+  id                   Int      @id @default(autoincrement())
+  recruiterId          String   @map("recruiter_id")
+  skillsWeight         Float    @default(0.3) @map("skills_weight")
+  projectsWeight       Float    @default(0.2) @map("projects_weight")
+  internshipsWeight    Float    @default(0.2) @map("internships_weight")
+  cgpaWeight           Float    @default(0.2) @map("cgpa_weight")
+  certificationsWeight Float    @default(0.1) @map("certifications_weight")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  @@map("recruiter_preferences")
+}
